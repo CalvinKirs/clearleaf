@@ -1,0 +1,20 @@
+Clearleaf rule data attribution
+
+The EasyList authors (https://easylist.to/) and EasyList China contributors.
+EasyList        https://easylist.to/easylist/easylist.txt
+EasyList China  https://easylist-downloads.adblockplus.org/easylistchina.txt
+EasyPrivacy     https://easylist.to/easylist/easyprivacy.txt
+
+Source versions, in the above order, appear in meta.json.
+Source licensing: https://easylist.to/pages/licence.html
+The upstream lists in the source archives and derived filter data use Creative Commons
+Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).
+https://creativecommons.org/licenses/by-sa/3.0/legalcode
+
+Changes: selected a subset of network and element hiding filters, limited
+tracking blocks to third parties, translated supported options to Chrome DNR,
+grouped domain rules, omitted unsupported rules and indexed CSS by hostname.
+No endorsement by the original authors is implied.
+
+Clearleaf adds selected generic CSS, host-specific exceptions, scoped
+tracking paths and additional Clearleaf site and script filters.

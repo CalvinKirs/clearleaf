@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clearleaf · Filters and privacy</title>
+    <link rel="stylesheet" href="about.css" />
+    <script src="about.js" defer></script>
+  </head>
+  <body>
+    <header><img src="icons/48.png" width="32" height="32" alt="" />Clearleaf</header>
+    <main>
+      <h1>Filters and privacy</h1>
+      <p id="version"></p>
+      <section>
+        <h2>How filtering works</h2>
+        <dl>
+          <div>
+            <dt>Ad domain rules</dt>
+            <dd id="ads"></dd>
+          </div>
+          <div>
+            <dt>Tracker domain rules</dt>
+            <dd id="privacy"></dd>
+          </div>
+          <div>
+            <dt>Site-specific filters</dt>
+            <dd id="css"></dd>
+          </div>
+        </dl>
+        <p id="coverage"></p>
+        <p>
+          These numbers count filter entries. A domain can appear under multiple conditions. Chrome
+          counts network actions on the toolbar badge. Items you hide manually appear under
+          <strong>Hidden on this site</strong>.
+        </p>
+        <p>
+          Clearleaf includes exceptions to keep sites working and has no paid allowlist. Some ads
+          embedded in video streams or native posts can still appear. If a page looks wrong, switch
+          off <strong>Collapse ad slots</strong>. If needed, pause
+          <strong>Site protection</strong> and reload.
+        </p>
+      </section>
+      <section>
+        <h2>Control what you hide</h2>
+        <p>
+          <strong>Hide promotions</strong> is off by default. Enable it on individual sites to
+          reduce app banners and promotional pop-ups. It can restore scrolling when a recognized
+          promotion has locked the page. It never clicks consent buttons, signs in or submits forms.
+        </p>
+        <p>
+          Use <strong>Hide once</strong> to hide an element until you reload.
+          <strong>Always hide here</strong> saves a rule for the exact hostname, across paths and
+          ports. Either choice offers Undo for eight seconds. You can also remove saved rules from
+          the popup at any time.
+        </p>
+      </section>
+      <section>
+        <h2>Permissions and local data</h2>
+        <p>
+          Clearleaf needs access to HTTP and HTTPS pages to apply styles and identify elements you
+          pick. Chrome restricts access to internal pages and the Chrome Web Store.
+        </p>
+        <p>
+          Settings, site exceptions and custom selectors stay in this browser. Selectors may include
+          element IDs and class names. Clearleaf does not log browsing history, send page contents
+          to a server or use analytics. Uninstalling the extension removes its settings.
+        </p>
+      </section>
+      <section>
+        <h2>Filter sources and licenses</h2>
+        <p>
+          Clearleaf uses filters from
+          <a href="https://easylist.to/easylist/easylist.txt">EasyList</a>,
+          <a href="https://github.com/easylist/easylistchina/">EasyList China</a> and
+          <a href="https://easylist.to/easylist/easyprivacy.txt">EasyPrivacy</a>. Thanks to
+          <a href="https://easylist.to/">The EasyList authors</a> and the EasyList China
+          contributors.
+        </p>
+        <p>
+          Clearleaf selects, groups and converts supported filters. The derived filter data retains
+          the <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> license
+          under the <a href="https://easylist.to/pages/licence.html">upstream terms</a>. The
+          extension code uses the <a href="LICENSE.txt">MIT License</a>. Filter updates ship with
+          new builds.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

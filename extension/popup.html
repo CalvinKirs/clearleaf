@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Clearleaf</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="icons/32.png" alt="" width="23" height="23" />Clearleaf</div>
+      <h1 id="status">Checking…</h1>
+      <div id="host"></div>
+    </header>
+    <main>
+      <section>
+        <label>
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z" />
+            <path d="m8 12 3 3 5-6" />
+          </svg>
+          <span>Site protection<small>Block ads and apply site rules</small></span>
+          <input type="checkbox" role="switch" id="site" disabled aria-label="Site protection" />
+        </label>
+        <label>
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M3 9h18m-6 0v11" />
+          </svg>
+          <span>Collapse ad slots<small>Hide ads and empty spaces</small></span>
+          <input
+            type="checkbox"
+            role="switch"
+            id="cosmetic"
+            disabled
+            aria-label="Collapse ad slots"
+          />
+        </label>
+        <label>
+          <svg viewBox="0 0 24 24">
+            <path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 0 0-6m-12 10h8a3 3 0 1 1-3 3" />
+          </svg>
+          <span>Hide promotions<small>Reduce app prompts and pop-ups</small></span>
+          <input type="checkbox" role="switch" id="quiet" disabled aria-label="Hide promotions" />
+        </label>
+        <label>
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="3" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+          </svg>
+          <span>Block third-party trackers<small>Applies to all protected sites</small></span>
+          <input
+            type="checkbox"
+            role="switch"
+            id="privacy"
+            disabled
+            aria-label="Block third-party trackers"
+          />
+        </label>
+      </section>
+      <div id="notice" role="status" hidden>
+        <span id="message"></span><button id="reload">Reload</button>
+      </div>
+      <button id="pick" disabled>
+        <svg viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m5-9 10 4-4 2-2 5Z" /></svg>Pick
+        an element to hide
+      </button>
+      <details id="saved">
+        <summary>
+          Hidden on this site<span id="count">0</span
+          ><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div id="list"></div>
+      </details>
+      <footer>
+        <a href="about.html" target="_blank" rel="noopener">Filters and privacy ↗</a
+        ><span id="version"></span>
+      </footer>
+    </main>
+  </body>
+</html>

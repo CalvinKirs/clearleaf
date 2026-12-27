@@ -1,0 +1,240 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  width: 364px;
+  margin: 0;
+  color: #163f36;
+  background: #f6f8f5;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    'Segoe UI',
+    sans-serif;
+}
+header {
+  background: url(icons/hills.svg) no-repeat center/cover;
+  height: 166px;
+  padding: 20px 23px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 650;
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.6px;
+  margin: 15px 0 2px;
+  line-height: 1.3;
+}
+#host {
+  color: #315f52;
+  font-size: 13px;
+  max-width: 210px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+main {
+  margin: -19px 15px 0;
+}
+section,
+details {
+  background: white;
+  border: 1px solid #e4ebe4;
+  box-shadow: 0 2px 5px #245b3705;
+  border-radius: 16px;
+  padding: 0 15px;
+}
+label {
+  min-height: 60px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 550;
+}
+label + label {
+  border-top: 1px solid #edf0eb;
+}
+small {
+  display: block;
+  font-size: 12px;
+  color: #667871;
+  margin-top: 2px;
+  font-weight: 400;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  color: #31715e;
+}
+input {
+  appearance: none;
+  border: 0;
+  border-radius: 20px;
+  width: 38px;
+  height: 22px;
+  margin: 0 0 0 auto;
+  cursor: pointer;
+  background: #bdc9c5;
+  transition: background 0.16s;
+}
+input:after {
+  content: '';
+  display: block;
+  background: white;
+  margin: 3px;
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 1px 3px #01251829;
+  border-radius: 50%;
+  transition: transform 0.16s;
+}
+input:checked {
+  background: #138461;
+}
+input:checked:after {
+  transform: translateX(16px);
+}
+:disabled,
+label:has(:disabled) {
+  opacity: 0.57;
+  cursor: default;
+}
+button,
+summary,
+a {
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+}
+#pick {
+  width: 100%;
+  height: 44px;
+  background: #115e4c;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 550;
+  margin: 12px auto 9px;
+}
+#pick svg {
+  color: inherit;
+  width: 19px;
+}
+#pick:enabled:hover {
+  background: #0b493b;
+}
+details {
+  border-radius: 12px;
+}
+summary {
+  list-style: none;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary span {
+  background: #edf5ef;
+  color: #205846;
+  padding: 1px 7px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+summary svg {
+  margin-left: auto;
+  width: 16px;
+  transition: transform 0.2s;
+}
+details[open] summary svg {
+  transform: rotate(180deg);
+}
+#list {
+  max-height: 95px;
+  overflow: auto;
+  font-size: 12px;
+  color: #596e66;
+}
+#list div {
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid #edf0eb;
+  padding: 9px 0;
+}
+code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+#list button,
+#reload {
+  color: #076348;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  color: #687a72;
+  font-size: 12px;
+  padding: 13px 5px 15px;
+}
+footer a:hover,
+#list button:hover,
+#reload:hover {
+  text-decoration: underline;
+}
+#notice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #624514;
+  background: #fff0cd;
+  padding: 10px 13px;
+  margin-top: 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+#notice.applied:not([hidden]) {
+  background: #dfefe4;
+  color: #175844;
+}
+body:has(details[open]) header {
+  height: 112px;
+  padding-top: 11px;
+}
+body:has(details[open]) .brand {
+  display: none;
+}
+body:has(details[open]) h1 {
+  margin-top: 9px;
+  font-size: 23px;
+}
+body:has(details[open]) #list {
+  max-height: 72px;
+}

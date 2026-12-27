@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+extension/_metadata/
+research/
+coverage/
+*.zip
+*.log
+.env
+.env.*
+sources/china.txt
+sources/easylist.txt
+sources/privacy.txt

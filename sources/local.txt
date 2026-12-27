@@ -1,0 +1,9 @@
+! Clearleaf network and site-specific additions.
+! Restrict the banner path to subresource scripts, never documents or API calls.
+/ads/banner.js^$script
+www.bilibili.com##.adcard:has(.palette-button-adcard .ad-img)
+www.sina.com.cn##.mod-08:has(> div[id^="ad_"]:only-child > ins.sinaads[data-ad-pdps]):not(:has(> div > :not(ins.sinaads,script)))
+www.sina.com.cn##.mod-43:has(> div[id^="ad_"]:only-child > ins.sinaads[data-ad-pdps]):not(:has(> div > :not(ins.sinaads,script)))
+www.sina.com.cn##div[id^="ad_"]:has(> ins.sinaads[data-ad-pdps]):not(:has(> :not(ins.sinaads,script)))
+www.runoob.com##.article-heading-ad:has(> ins.adsbygoogle):not(:has(> :not(ins.adsbygoogle,script,style)))
+www.runoob.com##.sidebar-box:has(> #ad-336280:only-child)

@@ -1,0 +1,3 @@
+! Narrow third-party path matches for a shared SDK host.
+||connect.facebook.net^*/fbevents.js^$script,third-party
+||connect.facebook.net^*/fbevents.min.js^$script,third-party

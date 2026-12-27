@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.gz binary
+extension/rules/*.json linguist-generated=true
+sources/*.gz linguist-vendored=true

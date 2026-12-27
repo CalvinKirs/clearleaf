@@ -1,0 +1,19 @@
+{
+  "name": "clearleaf",
+  "private": true,
+  "description": "Chrome extension for blocking ads and hiding distractions on individual sites.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/verify.mjs",
+    "bench": "node tests/performance.cjs",
+    "live:quiet": "node tests/live-quiet.cjs",
+    "live": "node tests/live.cjs leaf",
+    "package": "node tools/package.mjs",
+    "preview": "node tests/preview.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  },
+  "version": "1.2.1",
+  "license": "MIT"
+}
