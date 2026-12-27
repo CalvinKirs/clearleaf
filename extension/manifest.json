@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Clearleaf",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "minimum_chrome_version": "120",
   "description": "Block ad requests, collapse empty ad slots, and hide distractions on individual sites. Your settings stay in this browser.",
   "permissions": [
     "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
     "storage",
     "scripting"
   ],

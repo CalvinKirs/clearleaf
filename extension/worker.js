@@ -1,6 +1,7 @@
 importScripts('quiet.js');
 const dnr = chrome.declarativeNetRequest;
 const local = chrome.storage.local;
+importScripts('activity.js');
 const panel = chrome.runtime.getURL('popup.html');
 let sites,
   operations = Promise.resolve();
@@ -8,7 +9,7 @@ let sites,
 async function initialize() {
   await local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' });
   await chrome.action.setBadgeBackgroundColor({ color: '#14654d' });
-  await dnr.setExtensionActionOptions({ displayActionCountAsBadgeText: true });
+  await dnr.setExtensionActionOptions({ displayActionCountAsBadgeText: !activity.available });
   const { privacy = true } = await local.get('privacy');
   await setPrivacy(privacy);
 }
@@ -117,8 +118,15 @@ async function handle(msg, sender) {
   const isPanel = sender.url === panel;
   if (isPanel && msg.type === 'privacy') return setPrivacy(msg.on);
   if (!isPanel && (!sender.tab || sender.frameId !== 0)) throw Error('Unsupported sender');
-  const host = hostOf(isPanel ? (await chrome.tabs.get(msg.tabId)).url : sender.url);
+  const tab = isPanel ? await chrome.tabs.get(msg.tabId) : sender.tab;
+  const host = hostOf(isPanel ? tab.url : sender.url);
   if (isPanel && host !== msg.host) throw Error('Site changed');
+  if (isPanel && !tab.incognito) {
+    if (msg.type === 'activity') return activity.read(msg.tabId, host);
+    if (msg.type === 'clearStats') return activity.clear();
+    if (msg.type === 'allow') return activity.allow(msg.tabId, host, msg.target);
+    if (msg.type === 'revoke') return activity.revoke(msg);
+  }
   const state = await config(host);
   const { enabled, custom, cosmetic, quiet } = state;
   if (isPanel) {
@@ -159,9 +167,18 @@ async function handle(msg, sender) {
 }
 chrome.runtime.onMessage.addListener((msg, sender, respond) => {
   const run = () => handle(msg, sender);
-  const changes = ['save', 'undo', 'remove', 'site', 'cosmetic', 'quiet', 'privacy'].includes(
-    msg.type,
-  );
+  const changes = [
+    'save',
+    'undo',
+    'remove',
+    'site',
+    'cosmetic',
+    'quiet',
+    'privacy',
+    'allow',
+    'revoke',
+    'clearStats',
+  ].includes(msg.type);
   const result = changes ? operations.then(run) : run();
   if (changes) operations = result.catch(() => {});
   result.then(

@@ -126,7 +126,9 @@ function network(lines, tracking) {
   }
   out.forEach((r, i) => (r.id = i + 1));
   if (!out.length || out.length > 29000) throw Error('Unexpected ruleset size');
-  write(tracking ? 'privacy' : 'ads', out);
+  const name = tracking ? 'privacy' : 'ads';
+  write(name, out);
+  allowIds[name] = out.filter((r) => r.action.type === 'allow').map((r) => r.id);
   const filters = out.filter((r) => r.action.type === 'block' && r.condition.urlFilter).length;
   return { domains, filters, rules: out.length };
 }
@@ -176,6 +178,7 @@ for (const line of new Set(ads)) {
 }
 for (const s of skip) generic.delete(s);
 write('sites', { sites, generic: [...generic], exceptions, noGeneric, noHide });
+const allowIds = {};
 const meta = {
   ads: network(ads, false),
   privacy: network(privacy, true),
@@ -193,4 +196,5 @@ const meta = {
 };
 if (meta.ads.rules + meta.privacy.rules > 30000) throw Error('Too many static rules');
 write('meta', meta);
+write('allow-ids', allowIds);
 console.log(meta);

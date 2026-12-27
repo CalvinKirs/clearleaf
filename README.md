@@ -2,7 +2,7 @@
 
 A Manifest V3 extension for Chrome that blocks ad requests, collapses empty ad slots, and lets you hide individual distractions. Settings stay in your browser.
 
-[Download Clearleaf 1.2.1](https://github.com/CalvinKirs/clearleaf/releases/download/v1.2.1/Clearleaf-1.2.1.zip) · [Releases](https://github.com/CalvinKirs/clearleaf/releases) · [Report a problem](https://github.com/CalvinKirs/clearleaf/issues)
+[Download Clearleaf 1.3.0](https://github.com/CalvinKirs/clearleaf/releases/download/v1.3.0/Clearleaf-1.3.0.zip) · [Releases](https://github.com/CalvinKirs/clearleaf/releases) · [Report a problem](https://github.com/CalvinKirs/clearleaf/issues)
 
 <img align="right" src="preview.png" alt="Clearleaf showing per-site controls and the element picker" width="300">
 
@@ -26,6 +26,16 @@ To update, replace the files in the same folder, click **Reload** on the extensi
 
 <br clear="right">
 
+### See what was blocked
+
+Click **Activity** on a regular website. **This page** groups blocked requests by destination and shows whether an ad or tracker rule matched. **Today** shows local-day totals and the ten sites with the most blocks. The numbers count network requests, including repeats. Hidden page elements and allowed requests are excluded.
+
+Choose **Allow** beside a destination, check the scope, confirm and reload. This allows that exact destination on the current hostname and its subdomains. Use **Revoke** to undo it. Scoped exceptions require Chrome 145 or later. **Clear stats** resets all activity without removing exceptions or other settings.
+
+Detailed feedback uses Chrome's [unpacked extension API](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#event-onRuleMatchedDebug). Reload open pages after installing or updating. Requests blocked before the listener starts cannot be recovered.
+
+[View the Activity panel with sample requests](activity.png)
+
 ### Hide an element
 
 Click **Pick an element to hide** and select an item. Use **Select parent** to expand the highlighted area. Press **Esc** to cancel.
@@ -36,7 +46,9 @@ Choose **Hide once** for the current page or **Always hide here** to save a sele
 
 Chrome applies packaged network rules through `declarativeNetRequest`. Clearleaf uses HTTP and HTTPS site access to apply styles and identify elements you select. It stores preferences, site exceptions, and custom selectors locally. A selector can contain element IDs or class names.
 
-Clearleaf has no analytics, remote filtering service, or paid allowlist. The extension does not upload browsing history or page content. Chrome restricts extensions on internal pages and the Chrome Web Store. Native promotions and ads embedded in video streams may remain visible.
+Clearleaf has no analytics, remote filtering service, or paid allowlist. The extension does not upload browsing history or page content.
+
+Activity skips incognito tabs. It keeps up to 150 destination hostnames per page in session memory until the tab reloads, navigates or closes. Today's totals and the first 2,000 site hostnames with blocks stay in local storage until the next use after local midnight or until cleared. Counts continue past the display limits. Activity never saves URL paths, queries or page titles. Chrome restricts extensions on internal pages and the Chrome Web Store. Native promotions and ads embedded in video streams may remain visible.
 
 ## Develop
 

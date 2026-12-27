@@ -20,11 +20,12 @@ try {
   execFileSync('unzip', ['-q', archive, '-d', stage]);
   assert(!existsSync(join(env.EXTENSION_PATH, '_metadata')));
   const manifest = JSON.parse(readFileSync(join(env.EXTENSION_PATH, 'manifest.json')));
-  for (const file of ['worker.js', 'quiet.js', 'page.js', 'about.js', 'popup.js'])
+  for (const file of ['worker.js', 'activity.js', 'quiet.js', 'page.js', 'about.js', 'popup.js'])
     run('--check', join(env.EXTENSION_PATH, file));
   run('tests/quality.cjs');
   run('tests/quiet.cjs');
   run('tests/browser.cjs');
+  run('tests/activity.cjs');
   run('tests/scenarios.cjs', 'clean', 'leaf');
   const results = (key) => JSON.parse(readFileSync(join(env.OUT, key + '.json')));
   const baseline = results('clean'),

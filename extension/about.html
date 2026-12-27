@@ -30,8 +30,8 @@
         </dl>
         <p id="coverage"></p>
         <p>
-          These numbers count filter entries. A domain can appear under multiple conditions. Chrome
-          counts network actions on the toolbar badge. Items you hide manually appear under
+          These numbers count filter entries. A domain can appear under multiple conditions. The
+          toolbar badge shows blocked requests for this page. Items you hide manually appear under
           <strong>Hidden on this site</strong>.
         </p>
         <p>
@@ -63,8 +63,26 @@
         </p>
         <p>
           Settings, site exceptions and custom selectors stay in this browser. Selectors may include
-          element IDs and class names. Clearleaf does not log browsing history, send page contents
-          to a server or use analytics. Uninstalling the extension removes its settings.
+          element IDs and class names. Clearleaf does not send page contents or statistics to a
+          server. Uninstalling the extension removes its settings.
+        </p>
+        <p>
+          In the unpacked build, the rule feedback permission lets Activity count requests blocked
+          by Clearleaf. The ad and tracker labels identify which filter list blocked each request.
+          Repeated requests count separately. Hiding elements and allowing requests do not count.
+          Activity skips incognito tabs and does not save URLs, query strings or page titles.
+        </p>
+        <p>
+          This page lists up to 150 blocked hostnames in memory until you reload, navigate or close
+          the tab. Today ranks the ten sites with the most blocked requests among the first 2,000
+          sites with blocks. Daily counts and site hostnames stay on this device and reset on the
+          next use after local midnight. Clear stats erases activity across tabs, keeping your
+          settings.
+        </p>
+        <p>
+          In Chrome 145 or later, Allow lets a destination load on the current hostname and its
+          subdomains. Check the scope before confirming. Use Revoke to remove an exception and
+          reload the affected page.
         </p>
       </section>
       <section>
